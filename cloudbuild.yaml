@@ -1,0 +1,48 @@
+# Google Cloud Build configuration for automated deployment
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-t', 'gcr.io/$PROJECT_ID/kyc-master-agent:$BUILD_ID',
+      '-t', 'gcr.io/$PROJECT_ID/kyc-master-agent:latest',
+      '.'
+    ]
+
+  # Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/kyc-master-agent:$BUILD_ID']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/kyc-master-agent:latest']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args: [
+      'run', 'deploy', 'kyc-master-agent',
+      '--image', 'gcr.io/$PROJECT_ID/kyc-master-agent:$BUILD_ID',
+      '--region', 'us-central1',
+      '--platform', 'managed',
+      '--allow-unauthenticated',
+      '--memory', '2Gi',
+      '--cpu', '2',
+      '--timeout', '3600',
+      '--concurrency', '10',
+      '--max-instances', '10',
+      '--set-env-vars', 'GCP_PROJECT_ID=$PROJECT_ID,VERTEX_AI_MODEL=gemini-2.0-flash-001',
+      '--service-account', 'kyc-service-account@$PROJECT_ID.iam.gserviceaccount.com'
+    ]
+
+# Store images in Google Container Registry
+images:
+  - 'gcr.io/$PROJECT_ID/kyc-master-agent:$BUILD_ID'
+  - 'gcr.io/$PROJECT_ID/kyc-master-agent:latest'
+
+# Build configuration
+options:
+  machineType: 'E2_HIGHCPU_8'
+  diskSizeGb: '100'
+
+# Timeout for the entire build
+timeout: '1200s'

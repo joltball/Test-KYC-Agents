@@ -1,0 +1,73 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.pytest_cache
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+*.json.bak
+test_*.py
+*_test.py
+node_modules/
+.env.example
+README.md
+SETUP_*.md
+CREDENTIAL_*.md
+QUICK_START.md
+SYSTEM_STATUS.md
+
+# Generated files
+real_kyc_*
+report_*
+*.log
+# Exclude txt files but keep requirements.txt
+*.txt
+!requirements.txt
+
+# Development files
+example_usage.py
+final_system_test.py
+generate_sample_report.py
+test_*.py
+check_gcs_bucket.py
+process_real_kyc_documents.py
+start_service.py
+quick_test.py

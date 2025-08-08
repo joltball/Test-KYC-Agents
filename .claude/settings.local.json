@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(python:*)",
+      "Bash(pip uninstall:*)",
+      "Bash(pip install:*)",
+      "Bash(del .env.example)",
+      "Bash(rm:*)",
+      "Bash(timeout:*)",
+      "Bash(tasklist:*)",
+      "Bash(taskkill:*)",
+      "WebFetch(domain:cloud.google.com)",
+      "Bash(powershell:*)",
+      "Bash(start /wait GoogleCloudSDKInstaller.exe)",
+      "Bash(gcloud:*)",
+      "Bash(docker:*)",
+      "Bash(deploy.bat)",
+      "Bash(cmd:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": []
+  }
+}

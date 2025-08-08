@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  kyc-service:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      # Google Cloud credentials will be mounted as volume
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/service-account.json
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID}
+      - DOCUMENT_AI_PROCESSOR=${DOCUMENT_AI_PROCESSOR}
+      - VERTEX_AI_MODEL=${VERTEX_AI_MODEL}
+      - GCS_CREDENTIALS_PATH=/app/credentials/service-account.json
+    volumes:
+      # Mount your service account JSON file
+      - ./aiartisans-7-ebdb-decfc6a54617.json:/app/credentials/service-account.json:ro
+      # Optional: Mount .env file for local development
+      - ./.env:/app/.env:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
